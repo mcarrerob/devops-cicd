@@ -11,7 +11,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
     w.Header().Set("Content-Type", "application/json")
 
     json.NewEncoder(w).Encode(map[string]string{
-        "message": "Hola desde mi primera API DevOps!",
+        "message": "My first DevOps application deployed successfully!",
         "status":  "OK",
     })
 }
