@@ -4,6 +4,7 @@ import (
     "encoding/json"
     "log"
     "net/http"
+	"os"
 )
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
@@ -18,7 +19,13 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 func main() {
     http.HandleFunc("/", homeHandler)
 
-    log.Println("Servidor iniciado en puerto 8080")
+    port := os.Getenv("PORT")
 
-    log.Fatal(http.ListenAndServe(":8080", nil))
+    if port == "" {
+        port = "8080"
+    }
+
+    log.Println("Servidor iniciado en puerto " + port)
+
+    log.Fatal(http.ListenAndServe(":"+port, nil))
 }
