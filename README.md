@@ -4,16 +4,45 @@
 
 ## 📌 Project Overview
 
-This project demonstrates the implementation of a CI/CD pipeline
-using GitHub Actions, Docker, and Go (Golang).
+This project demonstrates the implementation of a CI/CD
+pipeline using GitHub Actions, Docker, Go, and Render.
 
-The main objective is to automate the software development lifecycle,
-from code testing to Docker image creation, publishing, and verification.
+The application is a simple REST API developed in Go,
+containerized with Docker, and deployed to the cloud.
 
-The pipeline automatically runs whenever changes are pushed to
-the main branch.
+The project automates the following processes:
 
-This project was developed as a hands-on DevOps learning exercise.
+- Automated testing using GitHub Actions.
+- Docker image building.
+- Image publishing to GitHub Container Registry (GHCR).
+- Automated container verification.
+- Cloud deployment using Render.
+
+The application is publicly accessible through a live URL.
+
+This project was developed as a hands-on DevOps learning
+exercise to gain practical experience with CI/CD pipelines,
+containerization, and cloud deployment.
+
+## 🌐 Live Demo
+
+The application is deployed on Render and publicly accessible.
+
+**Live Application:**
+
+[View Live API](https://devops-cicd-l7hq.onrender.com/)
+
+### API Endpoint
+
+GET /
+
+### Example Response
+
+```json
+{
+  "message": "My first DevOps application deployed successfully!",
+  "status": "OK"
+}
 
 ## 🛠️ Technologies Used
 
@@ -26,6 +55,7 @@ This project was developed as a hands-on DevOps learning exercise.
 | Docker | Application containerization |
 | GitHub Container Registry | Docker image storage |
 | YAML | Pipeline configuration |
+| Render | Cloud hosting and automated deployment |
 
 ## 🏗️ Project Architecture
 
@@ -160,6 +190,43 @@ The pipeline consists of three jobs.
 This final step validates that the published container
 can run correctly.
 
+## ☁️ Cloud Deployment
+
+The application is deployed to Render using Docker.
+
+Render is connected directly to the GitHub repository
+and automatically deploys new versions when changes
+are pushed to the main branch.
+
+### Deployment Process
+
+1. Changes are pushed to the GitHub repository.
+2. GitHub Actions executes automated tests.
+3. Docker images are built and published to GHCR.
+4. Render detects changes in the main branch.
+5. Render builds the application using the Dockerfile.
+6. The updated application becomes available through
+   its public URL.
+
+### Deployment Configuration
+
+- Platform: Render
+- Runtime: Docker
+- Branch: main
+- Deployment: Automatic
+- Application: Go REST API
+- Port: Configured using the PORT environment variable
+
+### Important Note
+
+GitHub Actions and Render operate as independent workflows.
+
+GitHub Actions handles testing, image publishing,
+and container verification.
+
+Render builds and deploys the application directly
+from the GitHub repository.
+
 ## 📦 GitHub Container Registry
 
 The Docker image is published to GitHub Container Registry.
@@ -200,6 +267,11 @@ local installation permissions.
 - Published Docker images to GitHub Container Registry.
 - Implemented automated container verification.
 - Successfully executed the complete CI/CD pipeline.
+- Deployed a containerized Go application to Render.
+- Configured automatic cloud deployments.
+- Exposed the REST API through a public HTTPS endpoint.
+- Implemented environment-based port configuration.
+- Successfully tested the application in a cloud environment.
 
 ## 🔮 Future Improvements
 
