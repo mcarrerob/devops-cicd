@@ -26,6 +26,34 @@ jobs:
 
       - name: Ejecutar tests
         run: go test -v ./...
+  verify:
+    name: Verificar contenedor Docker
+    needs: docker
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar imagen publicada
+        run: |
+          IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:latest
+          echo "$IMAGE"
+          docker pull "$IMAGE"
+
+      - name: Ejecutar contenedor
+        run: |
+          IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:latest
+          docker run -d -p 8080:8080 --name mi-api "$IMAGE"
+
+      - name: Comprobar API
+        run: |
+          for i in {1..10}; do
+            if curl --fail http://localhost:8080; then
+              echo "API funcionando correctamente"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs mi-api
+          exit 1
 
   docker:
     name: Construir imagen Docker
